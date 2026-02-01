@@ -1,0 +1,79 @@
+{% include "admin_header.html" %}
+<style type="text/css">
+    /* Table styles */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-family: Arial, sans-serif; /* Change the font family */
+    }
+
+    th, td {
+        padding: 10px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+        font-size: 14px; /* Change the font size */
+    }
+
+    th {
+        background-color: #333; /* Change the table heading color */
+        color: white;
+    }
+
+    /* Center the form */
+    center {
+        text-align: center;
+    }
+
+    /* Input and button styles */
+    input[type="text"] {
+        padding: 5px;
+        width: 100%;
+    }
+
+    input[type="submit"] {
+        padding: 5px 10px;
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+
+    /* Apply styling to the table header and cells */
+    th, td {
+        background-color: #f2f2f2;
+    }
+</style>
+<center>
+    <form method="post">
+        <h2><b>View Complaints</b></h2>
+        <br>
+        <table class="table">
+            <tr>
+                <th>Sl No</th>
+                <th>User Name</th>
+                <th>Complaint</th>
+                <th>Date_time</th>
+                <th>Reply</th>
+            </tr>
+            {% for row in data['complaints'] %}
+            <tr>
+                <td>{{loop.index}}</td>
+                <td>{{row['name']}}</td>
+                <td>{{row['complaint']}}</td>
+                <td>{{row['date_time']}}</td>
+                {% if row['reply']=='pending' %}
+                <td>
+                    <input type="text" name="reply{{loop.index}}" class="form-control">
+                    <input type="submit" name="submit{{loop.index}}" value="Submit" class="btn btn-success">
+                </td>
+                {% else %}
+                <td>{{row['reply']}}</td>
+                {% endif %}
+            </tr>
+            {% endfor %}
+        </table>
+        <br>
+        <br>
+    </form>
+</center>
+{% include "admin_footer.html" %}

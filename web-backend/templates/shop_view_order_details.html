@@ -1,0 +1,36 @@
+{% include "shop_header.html" %}
+
+<br>
+<br>
+<br>
+<br>
+
+
+
+<center>
+<form method="post">
+	<h2>Booking Products</h2>
+	<table class="table table-striped" style="width: 1000px;">
+		<tr>
+			<th>Product</th>
+			<th>Product Image</th>
+			<th>Customer</th>
+			<th>Price</th>
+			<th>Quantity</th>
+			
+		</tr>
+		{% for i in data['order_details']%}
+		<tr>
+			<td>{{i['product_name']}}</td>
+			<td><img src="/{{i['image']}}" width="150px" height="150px"></td>
+			<td>{{i['first_name']}} {{i['last_name']}}</td>
+			<td>{{i['amount']}}</td>
+			<td>{{i['quantity']}}</td>
+		</tr>
+		
+		{% endfor %}
+	</table>
+</form>
+</center>
+
+{% include "shop_footer.html" %}

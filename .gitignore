@@ -1,0 +1,42 @@
+# Python backend
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+ENV/
+.env
+.flaskenv
+
+# Android app
+.gradle/
+build/
+local.properties
+*.iml
+.externalNativeBuild/
+.cxx/
+captures/
+
+# IDE files
+.idea/
+.vscode/
+.history/
+*.sublime-project
+*.sublime-workspace
+
+# System files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Database
+*.sqlite
+*.db-journal
+*.db-shm
+*.db-wal
+
+# Local user files
+*.orig
+*.bak
+*~

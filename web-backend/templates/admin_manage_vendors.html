@@ -1,0 +1,207 @@
+{% include "admin_header.html" %}
+<style type="text/css">
+	td,th{
+		background-color: grey;
+	}
+</style>
+<center>
+	<form method="post">
+		{% if data['updatess'] %}
+		<h2><b>Update  Vendors</b></h2>
+		<br>
+		<table class="table" style="width:900px">
+			<tr>
+				<th>Company Name</th>
+				<td><input type="text" name="cmpny" value="{{data['updatess'][0]['company_name']}}" class="form-control" pattern="[a-zA-Z/s]{0,50}" required></td>
+			</tr>
+			<tr>
+				<th>Details</th>
+				<td><input type="text" name="details" value="{{data['updatess'][0]['details']}}" class="form-control" pattern="[a-zA-Z/s]{0,100}" required></td>
+			</tr>
+			<tr>
+				<th>Est. Year</th>
+				<td><input type="date" name="year" value="{{data['updatess'][0]['est_year']}}" class="form-control" required></td>
+			</tr>
+			<tr>
+				<td colspan="2" align="center"><input type="submit" name="submitss" value="submit" class="btn btn-success"></td>
+			</tr>
+		</table>
+		{% else %}
+
+		<h2><b>Add Vendors</b></h2>
+		<br>
+		<table class="table" style="width:900px">
+			<tr>
+				<th>Company Name</th>
+				<td><input type="text" name="cmpny" pattern="[a-zA-Z/s]{0,50}" class="form-control" required></td>
+			</tr>
+			<tr>
+				<th>Details</th>
+				<td><input type="text" name="details" pattern="[a-zA-Z/s]{0,100}" class="form-control" required></td>
+			</tr>
+			<tr>
+				<th>Est. Year</th>
+				<td><input type="date" name="year" class="form-control" required></td>
+			</tr>
+			<tr>
+				<td colspan="2" align="center"><input type="submit" name="submit" value="submit" class="btn btn-success"></td>
+			</tr>
+		</table>
+		{% endif %}
+
+		<h2><b>Vendors Details</b></h2>
+		<br>
+		<table class="table" style="width:900px">
+			<tr>
+				<th>Sl No</th>
+				<th>Company Name</th>
+				<th>Details</th>
+				<th>Est. Year</th>
+				<th></th>
+				<th></th>
+			</tr>
+			{% for row in data['vendors'] %}
+			<tr>
+				<td>{{loop.index}}</td>
+				<td>{{row['company_name']}}</td>
+				<td>{{row['details']}}</td>
+				<td>{{row['est_year']}}</td>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- ################ -->
+
+
+                    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+                    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+                    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+                    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+                   
+
+
+                    <td>
+                        <a href="#" data-toggle="modal" data-target="#editConfirmationModal">
+                          <img src="/static/update.png" alt="Edit" style="width: 20px;">
+                        </a>
+                      </td>
+
+                  <td>
+                    <a href="#" data-toggle="modal" data-target="#confirmationModal">
+                      <img src="/static/delete.webp" alt="Edit" style="width: 20px;">
+                    </a>
+                  </td>
+
+                  
+
+                  <!-- Modal -->
+                    <div class="modal fade" id="editConfirmationModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                        <div class="modal-dialog" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                            <h5 class="modal-title" id="exampleModalLabel">Edit Confirmation</h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                            </div>
+                            <div class="modal-body">
+                            Are you sure you want to edit this vendor?
+                            </div>
+                            <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">No</button>
+                            <a href="?action=update&vid={{row['vendor_id']}}" class="btn btn-primary">Yes</a>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+
+
+                  <!-- Modal -->
+                    <div class="modal fade" id="confirmationModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                        <div class="modal-dialog" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                            <h5 class="modal-title" id="exampleModalLabel">Confirmation</h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                            </div>
+                            <div class="modal-body">
+                            Are you sure you want to remove this vendor?
+                            </div>
+                            <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">No</button>
+                            <a href="?action=remove&vid={{ row['vendor_id'] }}" class="btn btn-danger">Yes</a>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+
+
+<!-- ########################################################################### -->
+
+			</tr>
+			{% endfor %}
+		</table>
+		
+	</form>
+</center>
+
+<style type="text/css">
+    /* Table styles */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-family: Arial, sans-serif;
+    }
+
+    th, td {
+        padding: 10px;
+        text-align: left;
+        border-bottom: 1px solid #ddd;
+        font-size: 14px;
+    }
+
+    th {
+        background-color: #333;
+        color: white;
+    }
+
+    /* Form styles */
+    .form-control {
+        width: 100%;
+        padding: 5px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+
+    /* Button styles */
+    .btn {
+        padding: 5px 10px;
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+        border-radius: 4px;
+    }
+
+    .btn-info {
+        background-color: #007bff;
+    }
+
+    /* Center the form */
+    center {
+        text-align: center;
+    }
+</style>
+{% include "admin_footer.html" %}

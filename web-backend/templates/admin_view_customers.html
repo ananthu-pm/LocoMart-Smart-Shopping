@@ -1,0 +1,36 @@
+{% include "admin_header.html" %}
+<style type="text/css">
+    .customer-card {
+        background-color: white; /* Green color */
+        color: black; /* Text color */
+        width: 300px;
+        margin: 10px;
+        padding: 10px;
+        border-radius: 5px;
+        display: inline-block;
+        vertical-align: top;
+    }
+
+    .customer-info {
+        margin-top: 10px;
+    }
+</style>
+<center>
+    <form>
+        <h2><b>View Customers</b></h2>
+        <div class="card-container">
+            {% for row in data['customer'] %}
+            <div class="customer-card">
+                <h3>{{row['name']}}</h3>
+                <div class="customer-info">
+                    <p><b>Place:</b> {{row['place']}}</p>
+                    <p><b>Pincode:</b> {{row['pincode']}}</p>
+                    <p><b>Phone:</b> {{row['phone']}}</p>
+                    <p><b>Email:</b> {{row['email']}}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </form>
+</center>
+{% include "admin_footer.html" %}

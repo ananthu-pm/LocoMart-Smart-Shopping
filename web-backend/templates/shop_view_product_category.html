@@ -1,0 +1,70 @@
+{% include "shop_header.html" %}
+<center>
+    <form>
+        <br><br><br><br><br><br><br>
+        <h1>Product Category</h1>
+        <br><br>
+        <div class="card-container">
+            {% for row in data['product'] %}
+            <div class="card">
+                <h2>Category {{ loop.index }}</h2>
+                <p>Category Name: {{ row['category_name'] }}</p>
+                <a href="shop_manage_product?cid={{ row['category_id'] }}">Manage Product</a>
+            </div>
+            {% endfor %}
+        </div>
+        <br><br>
+        <br><br>
+        <br><br>
+    </form>
+</center>
+
+
+
+
+<style>
+    .card-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+    }
+
+    .card {
+        background-color: #f0f0f0;
+        padding: 20px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        width: 300px;
+        box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    .card h2 {
+        font-size: 24px;
+        margin-bottom: 10px;
+    }
+
+    .card p {
+        font-size: 16px;
+        margin: 10px 0;
+    }
+
+    .card a {
+        display: block;
+        text-align: center;
+        background-color: #007BFF;
+        color: #fff;
+        padding: 10px 20px;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: bold;
+        transition: background-color 0.3s ease;
+    }
+
+    .card a:hover {
+        background-color: #0056b3;
+    }
+</style>
+
+
+{% include "shop_footer.html" %}

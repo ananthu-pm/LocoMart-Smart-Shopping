@@ -1,0 +1,124 @@
+{% include "shop_header.html" %}
+
+
+
+
+  <section class="w3l-bottom-grids-6 py-5" id="services">
+    <div class="container py-lg-5 py-md-4 py-2">
+      <div class="title-content text-center">
+        <h6 class="title-subhny text-center">Our Products</h6>
+        <h3 class="title-w3l sm-5  pb-sm-o pb-2 text-center">View Products</h3>
+  
+      </div>
+     
+      <div class="grids-area-hny main-cont-wthree-fea row">
+        {% for row in data['add_prdt'] %}
+        <div class="col-lg-4 col-md-6 mt-5 grids-feature">
+          <div class="area-box icon-blue">
+            <img src="/{{ row['image'] }}" alt="" style="width: 100px;height: 123px;"><br>
+            <h4><a href="#feature" class="title-head">{{ row['product_name'] }}</a></h4>
+            
+            <p>Category :  {{ row['category_name'] }}</p><br>
+            <p>Description :  {{ row['details'] }}</p><br>
+            <!-- <p>Amount :  {{ row['amount'] }}</p><br> -->
+            <p>Price  :  {{ row['price'] }}</p><br>
+           <a href="shop_update_product_details?pid={{row['product_id']}}" class="btn btn-sm btn-warning" style="margin-right: 10px;">Edit</a>
+<!-- <a href="?action=remove&pid={{row['product_id']}}&cid={{row['category_id']}}" class="btn btn-sm btn-danger" style="margin-right: 10px;">Remove</a> -->
+<a href="shop_view_and_update_stock?pid={{row['product_id']}}" class="btn btn-sm btn-primary" style="margin-right: 10px;">Update Stock</a><br><br>
+<a href="shop_view_rating?pid={{row['product_id']}}" class="btn btn-sm btn-primary">View Rating</a>
+
+
+      
+          </div>
+        </div>
+      
+        {% endfor %}
+      </div>
+      
+    </div>
+  </section>
+
+
+
+<style>
+    /* Additional CSS styles can be added here */
+
+    /* Style for the "Update Product" and "Add Product" forms */
+    h2 {
+        font-size: 24px;
+        margin-top: 20px;
+    }
+
+    .table {
+        width: 100%;
+        margin-top: 20px;
+    }
+
+    .table th,
+    .table td {
+        text-align: left;
+        padding: 8px;
+    }
+
+    /* Style for the "View Products" section */
+    .grids-feature {
+        padding: 20px;
+    }
+
+    .area-box {
+        border: 1px solid #ccc;
+        padding: 15px;
+        border-radius: 5px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .title-head {
+        font-size: 18px;
+        margin-top: 10px;
+    }
+
+    p {
+        margin-top: 10px;
+    }
+
+    /* Style for the table in the "View Products" section */
+    .grids-area-hny table {
+        border-collapse: collapse;
+        width: 100%;
+        margin-top: 20px;
+    }
+
+    .grids-area-hny th,
+    .grids-area-hny td {
+        text-align: left;
+        padding: 8px;
+    }
+
+    .grids-area-hny tr:nth-child(even) {
+        background-color: #D6EEEE;
+    }
+
+    /* Additional styles can be added as needed */
+
+     .form-control {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-size: 16px;
+    }
+
+    /* Style the select dropdown arrow */
+    .form-control::after {
+        content: "\25BC"; /* Unicode character for a downward-pointing triangle or arrow */
+        position: absolute;
+        top: 50%;
+        right: 10px;
+        transform: translateY(-50%);
+    }
+
+</style>
+
+
+
+{% include "shop_footer.html" %}

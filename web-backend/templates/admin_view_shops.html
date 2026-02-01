@@ -1,0 +1,40 @@
+{% include "admin_header.html" %}
+<style type="text/css">
+	td,th{
+		background-color: grey;
+	}
+</style>
+<center>
+	<form>
+		<h2><b>Registered Shops</b></h2>
+		<table class="table" style="width:500px">
+			<tr>
+				<th>Sl No</th>
+				<th>Shop Name</th>
+				<th>Place</th>
+				<th>Landmark</th>
+				<th>Phone</th>
+				<th>Email</th>
+				<th>Status</th>
+			</tr>
+			{% for row in data['shops'] %}
+
+			<tr>
+				<td>{{loop.index}}</td>
+				<td>{{row['shop_name']}}</td>
+				<td>{{row['place']}}</td>
+				<td>{{row['landmark']}}</td>
+				<td>{{row['phone']}}</td>
+				<td>{{row['email']}}</td>
+				<td>{{row['status']}}</td>
+				{% if row['status']!='accept' %}
+				<td><a class="btn btn-info" href="?action=accept&sid={{row['shop_id']}}">Accept</a></td>
+				<td><a class="btn btn-info" href="?action=reject&sid={{row['shop_id']}}">Reject</a></td>
+				{% endif %}
+				
+			</tr>
+			{% endfor %}
+		</table>
+	</form>
+</center>
+{% include "admin_footer.html" %}

@@ -1,0 +1,25 @@
+{% include "admin_header.html" %}
+<center>
+	<form method="post">
+		<h1>Update Deliver Status</h1>
+		<table class="table" style="width:500px">
+			<tr>
+				<th>deliver Status</th>
+				<td>
+					<select>
+						<option value="data{{updatess[0]['order_status']}}">data{{updatess[0]['order_status']}}</option>
+						<option>Delivery</option>
+						<option>Pickup</option>
+					
+					</select>
+				</td>
+			</tr>
+
+			<tr>
+				<td colspan="2" align="center"><input type="submit" name="submit" value="submit"  class="btn btn-success"></td>
+			</tr>
+		</table>
+		
+	</form>
+</center>
+{% include "footer.html" %}

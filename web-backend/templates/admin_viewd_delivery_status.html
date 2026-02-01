@@ -1,0 +1,26 @@
+{% include 'admin_header.html' %}
+<style type="text/css">
+    td,tr,th{
+        border: 1px solid transparent !important;
+    }
+
+    #cat{
+        
+        width: 65%;
+        box-shadow: 10px 10px 10px rgb(46, 66, 66),-2px -2px 4px rgb(138, 141, 158);
+    }
+</style>
+
+<center><br><br><br><br><br>
+    <div style="background-color: antiquewhite; width: 500px;">
+
+    <br>
+    <h1 class="p-3" style="color: rgb(11, 11, 12);"><u>Order Status</u></h1><br>
+
+    <div>
+        <span><h2><i>Current delivery Status for this Order is <h1 style="color: brown;">{{ data['res'][0]['order_status'] }}</h1> </i><h2></span>
+    </div>
+    <br>
+</div>
+</center>
+

@@ -1,0 +1,35 @@
+{% include "admin_header.html" %}
+<style type="text/css">
+    .card {
+        background-color: white;
+        width: 300px;
+        margin: 10px;
+        padding: 10px;
+        border-radius: 5px;
+        display: inline-block;
+        vertical-align: top;
+    }
+
+    .product-image {
+        max-width: 100%;
+        height: auto;
+    }
+</style>
+<center>
+    <h2><b>Product Details</b></h2>
+    <div class="card-container">
+        {% for row in data['product'] %}
+        <div class="card">
+        	<img class="product-image" src="/{{row['image']}}" alt="{{row['product_name']}}" style="width:150px; height:150px">
+            <h3>{{row['product_name']}}</h3>
+            <p><b>Category:</b> {{row['category_name']}}</p>
+            <p><b>Vendor:</b> {{row['company_name']}}</p>
+            <p><b>Shop Name:</b> {{row['shop_name']}}</p>
+            <p><b>Details:</b> {{row['details']}}</p>
+            <p><b>Price:</b> {{row['price']}}</p>
+            
+        </div>
+        {% endfor %}
+    </div>
+</center>
+{% include "admin_footer.html" %}

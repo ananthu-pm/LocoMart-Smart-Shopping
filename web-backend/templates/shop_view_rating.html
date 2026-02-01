@@ -1,0 +1,27 @@
+{% include "shop_header.html" %}
+<center>
+	<h1>Vew Ratings</h1>
+		<table class="table" style="width:500px">
+	<table >
+	<tr>
+		<th>Sl No</th>
+		<th>Product Name</th>
+		<th>User Name</th>
+		
+		<th>Rate</th>
+		<th>Review</th>
+		<th>Date-Time</th>
+	</tr>
+	{% for row in data['rating'] %}
+	<tr>
+		<td>{{loop.index}}</td>
+		<td>{{row['product_name']}}</td>
+		<td>{{row['user_name']}}</td>
+		<td>{{row['rating']}}</td>
+		<td>{{row['review']}}</td>
+		<td>{{row['date_time']}}</td>
+	</tr>
+	</table>
+	{% endfor %}
+</center>
+{% include "shop_footer.html" %}

@@ -1,0 +1,271 @@
+{% include "admin_header.html" %}
+<style type="text/css">
+	td,th{
+		background-color: white;
+	}
+</style>
+<center>
+	<form method="post">
+		{% if data['updatess'] %}
+
+		<h2><b>Update Delivery Boys</b></h2>
+		<br>
+		<table style="width:900px">
+			<tr>
+				<th>First Name</th>
+				<td><input type="text" name="fname" class="form-control" pattern="[a-zA-Z]{0,30}" required value="{{data['updatess'][0]['first_name']}}"></td>
+			</tr>
+			<tr>
+				<th>Last Name</th>
+				<td><input type="text" name="lname" pattern="[a-zA-Z]{0,30}" class="form-control" required value="{{data['updatess'][0]['last_name']}}"></td>
+			</tr>
+			<tr>
+				<th>House Name</th>
+				<td><input type="text" name="hname" pattern="[a-zA-Z]{0,30}" class="form-control" required value="{{data['updatess'][0]['house_name']}}"></td>
+			</tr>
+			<tr>
+				<th>Place</th>
+				<td><input type="text" name="place" pattern="[a-zA-Z\s]{0,30}" class="form-control" required value="{{data['updatess'][0]['place']}}"></td>
+			</tr>
+			<tr>
+				<th>Pincode</th>
+				<td><input type="text" name="pin" class="form-control" pattern="[0-9]{6}" required value="{{data['updatess'][0]['pincode']}}"></td>
+			</tr>
+			<tr>
+				<th>Phone</th>
+				<td><input type="text" name="phone" class="form-control" pattern="[0-9]{10}" required value="{{data['updatess'][0]['phone']}}"></td>
+			</tr>
+			<tr>
+				<th>Email</th>
+				<td><input type="email" name="email" class="form-control" required value="{{data['updatess'][0]['email']}}"></td>
+			</tr>
+			<tr>
+				
+				<td colspan="2" align="center"><input type="submit" name="submits" value="submit" class="btn btn-success"></td>
+			</tr>
+		</table>
+		{% else %}
+
+		<h2><b>Register Delivery Boys</b></h2>
+		<br>
+		<table style="width:900px">
+			<tr>
+				<th>First Name</th>
+				<td><input type="text" name="fname" class="form-control" pattern="[a-zA-Z]{0,30}" required></td>
+			</tr>
+			<tr>
+				<th>Last Name</th>
+				<td><input type="text" name="lname" class="form-control" pattern="[a-zA-Z]{0,30}" required></td>
+			</tr>
+			<tr>
+				<th>House Name</th>
+				<td><input type="text" name="hname" class="form-control" pattern="[a-zA-Z , .]+$ {0,30}" required></td>
+			</tr>
+			<tr>
+				<th>Place</th>
+				<td><input type="text" name="place" class="form-control" pattern="[a-zA-Z\s]{0,30}" required></td>
+			</tr>
+			<tr>
+				<th>Pincode</th>
+		<td>
+    <input type="text" name="pin" class="form-control" maxlength="6" pattern="[0-9]{6}" required oninput="validatePin(this);">
+    <span id="pinAlert" style="color: red;"></span>
+</td>
+
+
+			</tr>
+			<tr>
+				<th>Phone</th>
+				<td>
+    <input type="text" name="phone" class="form-control" maxlength="10" pattern="[0-9]{10}" required oninput="validatePhone(this);">
+    <span id="phoneAlert" style="color: red;"></span>
+</td>
+			</tr>
+			<tr>
+    <th>Email</th>
+    <td>
+        <input type="email" name="email" class="form-control" required pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}">
+        <span id="emailAlert" style="color: red;"></span>
+    </td>
+</tr>
+			<tr>
+				<th>Username</th>
+				<td><input type="text" name="uname" class="form-control" required></td>
+			</tr>
+			<tr>
+    <th>Password</th>
+    <td>
+       <input type="password" name="pwd" class="form-control" required pattern="^(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}$">
+        <span id="pwdAlert" style="color: red;"></span>
+    </td>
+</tr>
+<tr>
+    <th>Tick to Confirm</th>
+    <td>
+        <input type="checkbox" name="tick" required>
+        <label for="tick">I confirm the password requirements.</label>
+    </td>
+</tr>
+			<tr>
+				
+				<td colspan="2" align="center"><input type="submit" name="submit" value="submit" class="btn btn-success"></td>
+			</tr>
+		</table>
+		{% endif %}
+
+		<h2><b>Delivery Boys Details</b></h2>
+		<br>
+		<table style="width:900px">
+			<tr>
+				<th>Sl No</th>
+				<th>Name</th>
+				<th>House Name</th>
+				<th>Place</th>
+				<th>Pincode</th>
+				<th>Phone</th>
+				<th>Email</th>
+				<th></th>
+				<th></th>
+			</tr>
+			{% for row in data['delivery'] %}
+			<tr>
+				<td>{{loop.index}}</td>
+				<td>{{row['name']}}</td>
+				<td>{{row['house_name']}}</td>
+				<td>{{row['place']}}</th>
+				<td>{{row['pincode']}}</th>
+				<td>{{row['phone']}}</th>
+				<td>{{row['email']}}</th>
+
+<!-- ################ -->
+
+
+                    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+                    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+                    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+                    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+                   
+
+
+                    <td>
+                        <a href="#" data-toggle="modal" data-target="#editConfirmationModal">
+                          <img src="/static/update.png" alt="Edit" style="width: 20px;">
+                        </a>
+                      </td>
+
+                  <td>
+                    <a href="#" data-toggle="modal" data-target="#confirmationModal">
+                      <img src="/static/delete.webp" alt="Edit" style="width: 20px;">
+                    </a>
+                  </td>
+
+                  
+
+                  <!-- Modal -->
+                    <div class="modal fade" id="editConfirmationModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                        <div class="modal-dialog" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                            <h5 class="modal-title" id="exampleModalLabel">Edit Confirmation</h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                            </div>
+                            <div class="modal-body">
+                            Are you sure you want to edit this Delivery Boys?
+                            </div>
+                            <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">No</button>
+                            <a href="?action=update&bid={{row['boy_id']}}" class="btn btn-primary">Yes</a>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+
+
+                  <!-- Modal -->
+                    <div class="modal fade" id="confirmationModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                        <div class="modal-dialog" role="document">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                            <h5 class="modal-title" id="exampleModalLabel">Confirmation</h5>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                            </div>
+                            <div class="modal-body">
+                            Are you sure you want to remove this  Delivery Boys?
+                            </div>
+                            <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">No</button>
+                            <a href="?action=delete&bid={{row['boy_id']}}" class="btn btn-danger">Yes</a>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+
+
+<!-- ########################################################################### -->
+		
+			</tr>
+			{% endfor %}
+		</table>
+		
+	</form>
+</center>
+
+<script>
+    function validatePin(input) {
+        var pinValue = input.value;
+        var pinAlert = document.getElementById('pinAlert');
+
+        if (pinValue.length !== 6) {
+            pinAlert.textContent = 'Pincode must be exactly 6 digits.';
+        } else {
+            pinAlert.textContent = '';
+        }
+    }
+
+
+      function validatePhone(input) {
+        var phoneValue = input.value;
+        var phoneAlert = document.getElementById('phoneAlert');
+
+        if (phoneValue.length !== 10) {
+            phoneAlert.textContent = 'Phone Number must be exactly 10 digits.';
+        } else {
+            phoneAlert.textContent = '';
+        }
+    }
+
+     document.querySelector('input[name="email"]').addEventListener('input', function() {
+        var emailValue = this.value;
+        var emailAlert = document.getElementById('emailAlert');
+
+        if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(emailValue)) {
+            emailAlert.textContent = 'Enter a valid email address.';
+        } else {
+            emailAlert.textContent = '';
+        }
+    });
+
+
+      document.querySelector('input[name="pwd"]').addEventListener('input', function() {
+        var pwdValue = this.value;
+        var pwdAlert = document.getElementById('pwdAlert');
+
+        if (!/^(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}$/.test(pwdValue)) {
+            pwdAlert.textContent = 'Password must have at least one uppercase letter, one lowercase letter, one digit, and be at least 8 characters long.';
+        } else {
+            pwdAlert.textContent = '';
+        }
+    });
+</script>
+
+
+
+
+
+
+
+{% include "admin_footer.html" %}

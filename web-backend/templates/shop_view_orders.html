@@ -1,0 +1,70 @@
+{% include "shop_header.html" %}
+<style>
+    .order-card {
+        border: 1px solid #ddd;
+        padding: 15px;
+        margin: 10px;
+        width: calc(33.33% - 20px); /* Set each card to take up 33.33% of the container width */
+        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+        transition: 0.3s;
+        border-radius: 5px;
+        background-color: #f8f8f8;
+        display: inline-block; /* Display cards inline to create rows */
+        vertical-align: top; /* Align cards to the top of the row */
+    }
+
+    .order-card:hover {
+        box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    .order-card h2 {
+        font-size: 18px;
+        margin-bottom: 10px;
+    }
+
+    .order-card p {
+        margin: 0;
+    }
+
+    .order-details-link {
+        text-decoration: none;
+        color: #007bff;
+    }
+</style>
+
+<div>
+    <br><br><br>
+    <br>
+    <br>
+    <br>
+    
+    <h1>View Orders</h1>
+    <br>
+
+    <div style="display: flex; flex-wrap: wrap;">
+        {% for row in data['order'] %}
+
+        <div class="order-card">
+        	<center>
+            <h2>Order {{ loop.index }}</h2>
+            <img src="/{{ row['qrcode_image'] }}" alt="" style="width: 150px;height: 150px;"><br>
+            <p><strong>User Name:</strong> {{ row['name'] }}</p>
+            <p><strong>Shop Name:</strong> {{ row['shop_name'] }}</p>
+            <p><strong>Date and Time:</strong> {{ row['date_time'] }}</p>
+            <p><strong>Total:</strong> {{ row['total'] }}</p>
+            <p><strong>Status:</strong> {{ row['order_status'] }}</p>
+            <a class="order-details-link" href="shop_view_order_details?mid={{ row['order_master_id'] }}">View Order Details</a>
+            </center>
+        </div>
+        {% if loop.index % 3 == 0 %}
+        <br style="clear: both;"> <!-- Clear the float and start a new row -->
+        {% endif %}
+        {% endfor %}
+    </div>
+
+    <br><br>
+    <br><br>
+    <br><br>
+</div>
+
+{% include "shop_footer.html" %}
